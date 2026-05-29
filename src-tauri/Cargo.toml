@@ -1,0 +1,29 @@
+[package]
+name = "hello"
+version = "0.1.0"
+description = "A Tauri App"
+authors = ["you"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+# 简单来说：
+# 在 Windows 系统上，如果一个项目同时产出一个二进制文件（hello.exe）和一个动态链接库（hello.dll），由于它们名字完全一样（都叫 hello），Windows 在编译和链接时会产生命名冲突，导致报错。
+
+# 为了解决这个顽疾，Tauri 团队在脚手架模板里，主动把库的名字后面加上了 _lib 变成 hello_lib，让它和二进制的 hello 区分开。
+name = "hello_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
